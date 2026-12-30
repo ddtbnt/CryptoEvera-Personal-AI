@@ -1,1 +1,63 @@
-{"author":"CryptoEvera","build":{"appId":"com.cryptoevera.personalai","asar":true,"directories":{"output":"dist"},"files":["src/**/*","sample-workspace/**/*","package.json"],"linux":{"category":"Office","target":["AppImage"]},"mac":{"category":"public.app-category.productivity","target":["dmg"]},"nsis":{"allowToChangeInstallationDirectory":true,"createDesktopShortcut":true,"createStartMenuShortcut":true,"deleteAppDataOnUninstall":false,"oneClick":false,"shortcutName":"CryptoEvera Personal AI"},"productName":"CryptoEvera Personal AI","win":{"artifactName":"CryptoEvera-Personal-AI-Setup-${version}-win-x64.${ext}","target":[{"arch":["x64"],"target":"nsis"}]}},"description":"CryptoEvera Personal AI — local-first desktop workspace (Phase 2 trial, not production)","devDependencies":{"electron":"^45.8.3","electron-builder":"^26.18.0"},"license":"Apache-2.0","main":"src/main.js","name":"cryptoevera-personal-ai-desktop","scripts":{"dist:win":"electron-builder --win nsis --x64","pack":"electron-builder --dir","start":"electron .","test":"node --test test/*.test.js"},"version":"0.3.0"}
+{
+  "author": "CryptoEvera",
+  "build": {
+    "appId": "com.cryptoevera.personalai",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "sample-workspace/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Office",
+      "target": [
+        "AppImage"
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ]
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "oneClick": false,
+      "shortcutName": "CryptoEvera Personal AI"
+    },
+    "productName": "CryptoEvera Personal AI",
+    "win": {
+      "artifactName": "CryptoEvera-Personal-AI-Setup-${version}-win-x64.${ext}",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "nsis"
+        }
+      ],
+      "signAndEditExecutable": false
+    }
+  },
+  "description": "CryptoEvera Personal AI — local-first desktop workspace (Phase 2 trial, not production)",
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "license": "Apache-2.0",
+  "main": "src/main.js",
+  "name": "cryptoevera-personal-ai-desktop",
+  "scripts": {
+    "dist:win": "electron-builder --win nsis --x64",
+    "pack": "electron-builder --dir",
+    "start": "electron .",
+    "test": "node --test test/*.test.js"
+  },
+  "version": "0.3.0"
+}
