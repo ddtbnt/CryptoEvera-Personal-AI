@@ -14,3 +14,6 @@
 | Linux Flatpak | Flathub/repo signing | Flatpak update | Flatpak rollback | Portals for filesystem; sandbox by design |
 | Linux deb/rpm | Repo signing | Package manager | Package manager | Distro matrix cost; named distros only |
 Capability packages (engines/models) are separate from app packaging: signed manifest, SHA-256, provenance, SBOM, atomic install, version compatibility, uninstall without touching user data, per-user by default. Delta updates only where integrity/rollback are proven.
+
+## Channel rules (evidence 2026-12-30)
+One updater per installation source, never competing updaters. Windows direct: signed NSIS per-user + Tauri updater or WinSparkle; enterprise MSI (verify WiX version/fee terms Tauri bundler invokes); Store MSIX (test sidecar/model storage inside package identity). macOS direct: Developer ID + hardened runtime + notarization + stapling, DMG is only container; Sparkle 2.11.1 pin current (advisory fixes), EdDSA key custody critical. Linux: AppImage (no sandbox by format, FUSE variance), Flatpak (audit finish-args; GPU `/dev/kfd`/`dri` widening), deb/rpm via signed repos (maintainer scripts/scriptlets privileged). Tauri updater: mandatory signature verification, enable requireSignedVersion where available, private-key loss blocks updates — key custody is an operational requirement.

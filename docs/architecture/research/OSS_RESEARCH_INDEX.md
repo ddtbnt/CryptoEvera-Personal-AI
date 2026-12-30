@@ -29,3 +29,24 @@ Research date 2026-12-30. Nothing was built, run or benchmarked by this project.
 | EV-17 | Jade / Filee / Docling / MinerU / MarkItDown | see [deep review](../../research/OSS_ARCHITECTURE_DEEP_REVIEW.md); Filee upstream v2.8.0 HEAD `671d5198`, advisory reported 2026-12-17 | MIT / MIT / MIT / custom / MIT | T1 · High |
 
 Unverified and explicitly not asserted: OCRmyPDF v17.16.1 existence, LiteParse exact release date, GlintIndex/UniversalSearch identity, Filee advisory details, Vietnamese OCR/tokenizer quality, all performance figures.
+
+## Evidence addendum (desktop/hardware/runtime/packaging, 2026-12-30)
+| ID | Candidate | Inspected state | License | Tier/Conf. |
+|---|---|---|---|---|
+| EV-18 | Tauri 2 | HEAD `c85537e`; core 2.12.5–2.13.1 reports conflict (monorepo); bundler 2.11.1, updater plugin 2.14.1 | MIT OR Apache-2.0 | T1/T2 · High |
+| EV-19 | Electron | HEAD `54b8578`; npm 45.8.3 2026-12-29 | MIT (+Chromium/Node terms) | T1 · High |
+| EV-20 | Avalonia | HEAD `8fda205`; 12.2.x | MIT core; XPF/premium commercial | T1/T2 · High |
+| EV-21 | Qt 6 | 6.12.1; 6.8 LTS | LGPL-3.0/GPL/commercial; some modules GPL-only | T1 · High |
+| EV-22 | Wails | v3.2.0 2026-12-23; HEAD `86b60ab`; partly-fixed GHSA-2p5f-2gx8-mh8m | MIT | T1/T2 · Med-High |
+| EV-23 | OSHI | 7.9.1; HEAD `10d7879` | MIT; optional sensor DLLs MPL-2.0 | T1 · High |
+| EV-24 | heim | v0.1.0-rc.1 (2020); last push 2024-07-14 — effectively abandoned | MIT OR Apache-2.0 | T1 · High |
+| EV-25 | psutil | 7.2.2; HEAD `6cd3813` | BSD-3-Clause | T1 · High |
+| EV-26 | hwinfo (lfreist) | tag c++17 2026-10; HEAD unverified | MIT (stated) | T2 · Med |
+| EV-27 | Device-Viewer | canonical repo not identifiable | — | T4 · Low |
+| EV-28 | hardware-query | HEAD `e7ebe09`; version conflict 0.2.1/0.3.0; build issue | MIT OR Apache-2.0 | T1/T2 · Med |
+| EV-29 | cpuzeez | v1.1.0 reported; app not library; unsigned | MIT OR Apache-2.0 (stated) | T2/T3 · Med-Low |
+| EV-30 | tauri-plugin-hwinfo | 1.2.1 crates.io 2026-12-24; HEAD `15ba8ec` | MIT | T1 · Med |
+| EV-31 | llama.cpp | v1.2.0 2026-12-16 (b13368); rolling builds continue | MIT | T1 · High |
+| EV-32 | Ollama | v0.40.26 2026-12-24 | MIT app; cloud separate | T1 · High |
+| EV-33 | Sparkle / WinSparkle | 2.11.1 / 0.9.4 | MIT / MIT | T1 · High |
+| EV-34 | NSIS / WiX / Flatpak | 3.13 / 7.0.1 (maintenance-fee terms ≥6) / 1.18.6 | zlib-style / MS-RL+fee / LGPL-2.1+ | T1/T2 · Med-High |
