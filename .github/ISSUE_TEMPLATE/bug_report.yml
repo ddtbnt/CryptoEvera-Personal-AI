@@ -1,0 +1,14 @@
+name: Bug report
+description: Report a problem in documents, schemas or (future) software
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes: {label: Description, description: What happened and what did you expect?}
+    validations: {required: true}
+  - type: textarea
+    id: context
+    attributes: {label: Context, description: OS, version/commit, file or workflow involved}
+  - type: textarea
+    id: reproduction
+    attributes: {label: Reproduction steps}

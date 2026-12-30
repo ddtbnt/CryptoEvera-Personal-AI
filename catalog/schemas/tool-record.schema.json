@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ddtbnt/CryptoEvera-Personal-AI/catalog/schemas/tool-record.schema.json",
+  "title": "Tool Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "category",
+    "upstream_repository",
+    "official_website",
+    "maintainer",
+    "source_license",
+    "binary_redistribution",
+    "dependency_license_status",
+    "platforms",
+    "supported_versions",
+    "execution_mode",
+    "offline_capability",
+    "network_behavior",
+    "hardware_requirements",
+    "installation_source",
+    "checksum_signature_status",
+    "security_review",
+    "last_reviewed",
+    "integration_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "upstream_repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "official_website": {
+      "type": "string",
+      "format": "uri"
+    },
+    "maintainer": {
+      "type": "string"
+    },
+    "source_license": {
+      "type": "string"
+    },
+    "binary_redistribution": {
+      "enum": [
+        "permitted",
+        "permitted-with-conditions",
+        "not-permitted",
+        "unknown"
+      ]
+    },
+    "dependency_license_status": {
+      "enum": [
+        "audited",
+        "partial",
+        "not-audited"
+      ]
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "supported_versions": {
+      "type": "string"
+    },
+    "execution_mode": {
+      "enum": [
+        "built-in-lightweight",
+        "managed-optional-module",
+        "external-application",
+        "reference-only"
+      ]
+    },
+    "offline_capability": {
+      "enum": [
+        "full",
+        "partial",
+        "none",
+        "unknown"
+      ]
+    },
+    "network_behavior": {
+      "type": "string"
+    },
+    "hardware_requirements": {
+      "type": "string"
+    },
+    "installation_source": {
+      "type": "string"
+    },
+    "checksum_signature_status": {
+      "enum": [
+        "verified",
+        "available-unverified",
+        "unavailable",
+        "unknown"
+      ]
+    },
+    "security_review": {
+      "enum": [
+        "not-reviewed",
+        "in-review",
+        "reviewed",
+        "rejected"
+      ]
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "integration_status": {
+      "enum": [
+        "Proposed",
+        "Under Review",
+        "Approved",
+        "Integrated",
+        "Deprecated",
+        "Rejected"
+      ]
+    }
+  }
+}

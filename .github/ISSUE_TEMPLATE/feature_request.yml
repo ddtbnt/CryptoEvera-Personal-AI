@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose a capability grounded in user context and intent
+labels: [enhancement]
+body:
+  - type: textarea
+    id: intent
+    attributes: {label: User intent, description: What is the user trying to accomplish?}
+    validations: {required: true}
+  - type: textarea
+    id: context
+    attributes: {label: Context, description: Files, hardware, project state or constraints involved}
+  - type: textarea
+    id: proposal
+    attributes: {label: Proposal and alternatives}
+  - type: textarea
+    id: impact
+    attributes: {label: License, security and privacy impact}

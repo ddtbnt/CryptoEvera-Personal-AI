@@ -1,0 +1,26 @@
+{
+  "id": "llama-cpp",
+  "name": "llama.cpp (EXAMPLE RECORD \u2014 not approved)",
+  "category": "ai-runtime",
+  "upstream_repository": "https://github.com/ggml-org/llama.cpp",
+  "official_website": "https://github.com/ggml-org/llama.cpp",
+  "maintainer": "ggml-org",
+  "source_license": "MIT (engine only; models separate)",
+  "binary_redistribution": "permitted-with-conditions",
+  "dependency_license_status": "partial",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "supported_versions": "pin exact version before integration",
+  "execution_mode": "managed-optional-module",
+  "offline_capability": "full",
+  "network_behavior": "Offline after model download; optional local server must bind loopback by default",
+  "hardware_requirements": "Depends on model, quantization, context length and backend; see hardware strategy",
+  "installation_source": "Official upstream releases only",
+  "checksum_signature_status": "available-unverified",
+  "security_review": "in-review",
+  "last_reviewed": "2026-12-30",
+  "integration_status": "Proposed"
+}

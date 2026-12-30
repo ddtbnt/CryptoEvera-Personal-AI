@@ -1,2 +1,56 @@
-# CryptoEvera-Personal-AI
+# CryptoEvera Personal AI
+
+**Your AI. Your Device. Your Data.**
+
+**Understand · Verify · Protect**
+
+[English](README.md) · [Tiếng Việt](README.vi.md)
+
 A privacy-conscious, local-first personal AI workspace integrating proven open-source tools, Markdown project management and optional local AI.
+
+> **Status: Phase 0 — project foundation.** This repository currently contains the charter, product and architecture proposals, governance, research registry and catalog schemas. It does **not** yet contain a desktop application, bundled third-party binaries or verified model recommendations.
+
+## Why this project exists
+
+Ordinary users should be able to organize projects, work with Markdown documents, discover practical desktop utilities and understand what AI their existing computer can realistically run — without surrendering ownership of their files or being forced into a cloud account.
+
+The product must remain useful when local AI is unavailable. An 8 GB RAM computer is the baseline target for the core workspace, subject to supported operating-system requirements.
+
+## Foundational principle
+
+**Context-Aware, Intent-Driven Software Design:** software should understand the user's context, recognize intent, anticipate useful next actions and guide the simplest appropriate workflow.
+
+Default interaction model:
+
+`Recognize → Understand → Evaluate → Recommend → Confirm → Execute → Verify`
+
+See [Software Design Philosophy](docs/design-principles/SOFTWARE_DESIGN_PHILOSOPHY.md).
+
+## Start here
+
+- [Project Charter](docs/vision/PROJECT_CHARTER.md)
+- [Product Vision](docs/vision/PRODUCT_VISION.md)
+- [Design Principles](docs/design-principles/DESIGN_PRINCIPLES.md)
+- [System Architecture Proposal](docs/architecture/SYSTEM_ARCHITECTURE_PROPOSAL.md)
+- [Roadmap](ROADMAP.md)
+- [Phase 0 Recommendation](docs/community/PHASE_0_RECOMMENDATION.md)
+- [OSS Evaluation Registry](research/OSS_EVALUATION_REGISTRY.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+
+## Principles
+
+- Local-first by default; external processing only with explicit consent.
+- Markdown remains canonical, human-readable and portable.
+- Reuse before rebuild; integrate before fork.
+- No mandatory CryptoEvera account, website connection or hardware upgrade.
+- Hardware and model advice must be evidence-based, never based on file size alone.
+- Only tools marked **Approved** or **Integrated** in the registry may be presented as officially recommended. No candidate is approved yet.
+
+## License
+
+Project-authored code and documentation in this repository are licensed under the [Apache License 2.0](LICENSE), chosen for its permissive reuse terms, explicit patent grant and compatibility with community and commercial adoption. Third-party tools, models, datasets and assets retain their own licenses; see [License and Dependency Audit](research/LICENSE_AND_DEPENDENCY_AUDIT.md).
+
+## Community
+
+Ideas, architecture proposals, OSS recommendations, hardware benchmarks, security research, testing, documentation, accessibility, translations and code are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).

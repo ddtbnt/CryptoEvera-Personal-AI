@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ddtbnt/CryptoEvera-Personal-AI/catalog/schemas/model-record.schema.json",
+  "title": "Model Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "publisher",
+    "source_url",
+    "license",
+    "provenance",
+    "format",
+    "parameter_count",
+    "quantization",
+    "download_size_bytes",
+    "checksum_sha256",
+    "context_length",
+    "memory_estimate",
+    "runtime_compatibility",
+    "last_reviewed",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "license": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "parameter_count": {
+      "type": "string"
+    },
+    "quantization": {
+      "type": "string"
+    },
+    "download_size_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "checksum_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "context_length": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "memory_estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weights_bytes",
+        "kv_cache_notes",
+        "runtime_overhead_notes"
+      ],
+      "properties": {
+        "weights_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kv_cache_notes": {
+          "type": "string"
+        },
+        "runtime_overhead_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "runtime_compatibility": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "Proposed",
+        "Under Review",
+        "Approved",
+        "Integrated",
+        "Deprecated",
+        "Rejected"
+      ]
+    }
+  }
+}

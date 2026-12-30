@@ -1,0 +1,10 @@
+title: "[Idea] "
+labels: [idea]
+body:
+  - type: textarea
+    id: intent
+    attributes: {label: User intent, description: What should become easier, for whom, in what context?}
+    validations: {required: true}
+  - type: textarea
+    id: proposal
+    attributes: {label: Proposal}
