@@ -1,0 +1,55 @@
+{
+ "environment": {
+  "os": {
+   "value": "Linux 7.0.0-58-generic",
+   "source": "platform",
+   "confidence": "high"
+  },
+  "architecture": {
+   "value": "x86_64",
+   "source": "platform",
+   "confidence": "high"
+  },
+  "cpu": {
+   "value": "x86_64",
+   "logical_cores": 4,
+   "source": "platform/os",
+   "confidence": "medium (model may be empty)"
+  },
+  "ram_total_gb": {
+   "value": 7.81,
+   "source": "/proc/meminfo",
+   "confidence": "high"
+  },
+  "ram_available_gb": {
+   "value": 1.38,
+   "source": "/proc/meminfo",
+   "confidence": "medium (transient)"
+  },
+  "disk_free_gb": {
+   "value": 142.88,
+   "source": "shutil.disk_usage",
+   "confidence": "high"
+  },
+  "gpu": {
+   "value": null,
+   "source": "not probed in this slice",
+   "confidence": "unknown — GPU detection != backend verification"
+  },
+  "privacy": "No serial/MAC/hostname/username collected; local only."
+ },
+ "corpus": "200 generated Vietnamese markdown files (synthetic)",
+ "scan_and_index_200_files": {
+  "p50_ms": 64.11,
+  "p95_ms": 80.36,
+  "max_ms": 100.48,
+  "runs": 20
+ },
+ "search_diacritic_free": {
+  "p50_ms": 1.3,
+  "p95_ms": 1.72,
+  "max_ms": 1.8,
+  "runs": 20
+ },
+ "note": "Linux container measurement; Windows reference run still required."
+}

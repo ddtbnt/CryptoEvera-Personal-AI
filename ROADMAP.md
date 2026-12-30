@@ -16,10 +16,10 @@ Exit condition: the design baseline is reviewed and accepted.
 ### Phase 0.3 — Independent Architecture Review, Decision Closure & Approval (package prepared)
 AI-assisted principal/cross-platform/security/performance/simplification critique of Phase 0.2 at `0319d813`, packaged for owner/expert decision in [docs/architecture/review/phase-03/](docs/architecture/review/phase-03/README.md): 2 Critical / 7 High / 5 Medium findings, ADR closure 1 Accept-in-principle / 15 Revise / 6 Defer, signable decision sheet, Phase 1 measurement gates. **Not approval** — Phase 1 opens only after the decision sheet is signed.
 
-## Phase 1 — Technical Prototype Evaluation
-Desktop framework evaluation (Tauri/Electron, ADR-001); Windows hardware detection; workspace and Markdown editor prototype; context recognition; model compatibility evaluation; file-processing proof of concept; privacy boundary validation. Prototype work packages P0–P7 and acceptance criteria HM/PI/ACB/FT/WS/SEC are defined in the V1.1 specification.
+## Phase 1 — Architecture Feasibility & Measurement Prototypes (CEPA-P01-MASTER-001, in progress)
+Owner direction 2026-12-30: **cross-platform by design, Windows-first execution, phased implementation**; independent developer, community-supported, resource-conscious. Six objectives P1-01…P1-06 (framework, hardware intelligence, Vietnamese document intelligence, llama.cpp runtime, security/sandbox, resource governance) with benchmark protocol and thresholds fixed before measuring — see [docs/architecture/phase-1/](docs/architecture/phase-1/README.md). First runnable slice delivered in `experiments/phase-1/workspace-slice/` (recognition/extraction/FTS5 Vietnamese search/hardware probe/jobs/redaction, stdlib-only, test-covered); Tauri/Electron, PDF/OCR, llama.cpp and Windows measurements remain open experiments, not claimed results.
 
-Exit condition: core product assumptions are validated on actual Windows hardware.
+Exit condition: Phase 1 exit gates evidenced, ADRs reconciled, owner authorizes next phase. Phase 1 completion does not authorize public distribution.
 
 ## Phase 2 — Private Alpha
 Desktop workspace; guided project creation; context intelligence; hardware advisor and model recommendation; basic file tools; AI Context Bridge; permission center.
