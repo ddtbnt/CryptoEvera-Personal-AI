@@ -44,6 +44,14 @@
 - [Code of Conduct](../CODE_OF_CONDUCT.md)
 - [Support](../SUPPORT.md)
 
+## Phase 0.2 — UX & Technical Design Blueprint (pending review)
+
+- [CEPA-MASTER-ARCH-001 source task](research/CEPA-MASTER-ARCH-001.md)
+- Research: [Baseline Audit](research/REPOSITORY_BASELINE_AUDIT.md) · [OSS Deep Review](research/OSS_ARCHITECTURE_DEEP_REVIEW.md) · [Capability Matrix](research/OSS_CAPABILITY_MATRIX.md) · [License & Security Review](research/OSS_LICENSE_SECURITY_REVIEW.md) · [Technology Evaluation](research/TECHNOLOGY_EVALUATION.md)
+- Architecture: [Vision](architecture/ARCHITECTURE_VISION.md) · [Overview](architecture/ARCHITECTURE_OVERVIEW.md) · [Decision Map](architecture/ARCHITECTURE_DECISION_MAP.md) · [Domain Boundaries](architecture/DOMAIN_BOUNDARIES.md) · [Module Dependency Map](architecture/MODULE_DEPENDENCY_MAP.md) · [Data](architecture/DATA_ARCHITECTURE.md) · [Capability Model](architecture/CAPABILITY_MODEL.md) · [Job Orchestration](architecture/JOB_ORCHESTRATION.md) · [Document Intelligence](architecture/DOCUMENT_INTELLIGENCE.md) · [Security](architecture/SECURITY_ARCHITECTURE.md) · [Risk Register](architecture/ARCHITECTURE_RISK_REGISTER.md)
+- Design: [Information Architecture](design/INFORMATION_ARCHITECTURE.md) · [Screen Map](design/SCREEN_MAP.md) · [User Journeys](design/USER_JOURNEYS.md) · [Screen Specifications](design/SCREEN_SPECIFICATIONS.md) · [Interaction](design/INTERACTION_SPECIFICATION.md) · [UI States](design/UI_STATE_MATRIX.md) · [Permissions](design/PERMISSION_CONFIRMATION_MATRIX.md) · [Design System](design/DESIGN_SYSTEM.md) · [Figma Handoff](design/FIGMA_HANDOFF.md)
+- Governance: [Traceability](governance/REQUIREMENT_TRACEABILITY.md) · [Phase 0.2 Acceptance](governance/PHASE_02_ACCEPTANCE.md) · [Signoff (pending)](governance/PHASE_02_SIGNOFF.md)
+
 ## Status
 
 Phase 0 — Foundation & Design. No desktop application, bundled third-party binaries or verified model recommendations exist yet. Phase 1 begins only after the V1.1 design baseline is reviewed and accepted.

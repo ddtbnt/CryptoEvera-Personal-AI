@@ -8,7 +8,7 @@
 
 Không gian làm việc AI cá nhân ưu tiên quyền riêng tư và chạy cục bộ, tích hợp các công cụ mã nguồn mở đã được chứng minh, quản lý dự án bằng Markdown và AI cục bộ tùy chọn.
 
-> **Trạng thái: Giai đoạn 0 — nền tảng & thiết kế.** Repo hiện chứa hiến chương, [đặc tả tổng thể sản phẩm, kiến trúc & trải nghiệm người dùng V1.1](docs/product/PRD_V1.1.md) (CEPA-V1-SPEC-001, bản nền thiết kế — đang chờ duyệt, tiếng Anh), đề xuất kiến trúc, quản trị, sổ đăng ký nghiên cứu và lược đồ danh mục. Repo **chưa** chứa ứng dụng desktop, binary bên thứ ba đóng gói sẵn hay khuyến nghị mô hình đã kiểm chứng.
+> **Trạng thái: Giai đoạn 0 — nền tảng & thiết kế.** Repo hiện chứa hiến chương, [đặc tả tổng thể sản phẩm, kiến trúc & trải nghiệm người dùng V1.1](docs/product/PRD_V1.1.md) (CEPA-V1-SPEC-001, bản nền thiết kế — đang chờ duyệt, tiếng Anh), đề xuất kiến trúc, bản thiết kế Phase 0.2 ([CEPA-MASTER-ARCH-001](docs/research/CEPA-MASTER-ARCH-001.md), đang chờ duyệt), quản trị, sổ đăng ký nghiên cứu và lược đồ danh mục. Repo **chưa** chứa ứng dụng desktop, binary bên thứ ba đóng gói sẵn hay khuyến nghị mô hình đã kiểm chứng.
 
 ## Vì sao dự án tồn tại
 
@@ -32,6 +32,7 @@ Xem [Triết lý thiết kế phần mềm](docs/design-principles/SOFTWARE_DESI
 - [Đặc tả tổng thể V1.1 (PRD)](docs/product/PRD_V1.1.md) — sản phẩm, kiến trúc, UX, tiêu chí nghiệm thu và ranh giới giai đoạn; bản nền thiết kế đang chờ duyệt (tiếng Anh)
 - [Mục lục tài liệu](docs/README.md)
 - [Tầm nhìn sản phẩm](docs/vision/PRODUCT_VISION.md)
+- [Kiến trúc Phase 0.2](docs/architecture/ARCHITECTURE_OVERVIEW.md) · [Đánh giá OSS](docs/research/OSS_ARCHITECTURE_DEEP_REVIEW.md)
 - [Lộ trình](ROADMAP.md)
 - [Sổ đăng ký đánh giá OSS](research/OSS_EVALUATION_REGISTRY.md)
 - [Đóng góp](CONTRIBUTING.md)

@@ -5,6 +5,9 @@ This roadmap follows the phase boundaries in the [V1.1 Master Specification](doc
 ## Phase 0 — Foundation & Design (current)
 Charter, vision, design philosophy, V1.1 master specification, architecture proposal, governance, OSS registry, license/security/hardware strategy, catalog schemas, community templates. No desktop build, no bundled binaries, no production website change.
 
+### Phase 0.2 — UX & Technical Design Blueprint (pending review)
+Repository baseline audit, OSS architecture deep review (Jade/Filee/Docling/MinerU/MarkItDown/llama.cpp/Jan/Tauri, evidence dated 2026-12-30, no candidate Approved), architecture synthesis, UX blueprint, requirement traceability and risk register per [CEPA-MASTER-ARCH-001](docs/research/CEPA-MASTER-ARCH-001.md). Signoff pending owner review; ADRs remain Proposed until Phase 1 evidence.
+
 Exit condition: the design baseline is reviewed and accepted.
 
 ## Phase 1 — Technical Prototype Evaluation
