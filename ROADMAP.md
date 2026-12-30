@@ -1,18 +1,33 @@
 # Roadmap
 
-## Phase 0 — Foundation (current)
-Charter, vision, design philosophy, architecture proposal, governance, OSS registry, license/security/hardware strategy, catalog schemas, community templates. No desktop build, no bundled binaries, no production website change.
+This roadmap follows the phase boundaries in the [V1.1 Master Specification](docs/product/PRD_V1.1.md) (CEPA-V1-SPEC-001, design baseline — pending review). The specification is the authoritative source for scope, acceptance criteria and phase exit conditions; this file is a summary index, not a competing plan.
 
-## Phase 1 — Prototype evaluation
-Desktop framework spike on 8 GB RAM hardware; Markdown workspace prototype (open folder, edit/preview, search, recovery); hardware detection prototype; comparative runtime tests (llama.cpp and alternatives); tool-registry data validation; accessibility baseline.
+## Phase 0 — Foundation & Design (current)
+Charter, vision, design philosophy, V1.1 master specification, architecture proposal, governance, OSS registry, license/security/hardware strategy, catalog schemas, community templates. No desktop build, no bundled binaries, no production website change.
 
-## Phase 2 — Private alpha
-Modular tool installs with verified downloads; model advisor with evidence-backed records; AI context manager with consent-based export; permission center; signed installers for supported OSes; SBOM/notices automation.
+Exit condition: the design baseline is reviewed and accepted.
 
-## Phase 3 — Public beta
-Community catalog review workflow; benchmark corpus; localization; plugin/adapter boundaries with security review; update/lifecycle hardening.
+## Phase 1 — Technical Prototype Evaluation
+Desktop framework evaluation (Tauri/Electron, ADR-001); Windows hardware detection; workspace and Markdown editor prototype; context recognition; model compatibility evaluation; file-processing proof of concept; privacy boundary validation. Prototype work packages P0–P7 and acceptance criteria HM/PI/ACB/FT/WS/SEC are defined in the V1.1 specification.
+
+Exit condition: core product assumptions are validated on actual Windows hardware.
+
+## Phase 2 — Private Alpha
+Desktop workspace; guided project creation; context intelligence; hardware advisor and model recommendation; basic file tools; AI Context Bridge; permission center.
+
+Exit condition: a useful end-to-end local workflow works without mandatory cloud AI.
+
+## Phase 3 — Public Beta
+Tool registry governance; additional document formats; spreadsheet analysis; optional engine manager; Windows Explorer integration; runtime adapter; security hardening; localization.
+
+Exit condition: core workflows are stable and independently verifiable.
+
+## Phase 4 — V1.0 Release Candidate
+Regression, performance and security tests; installer verification; update lifecycle; documentation; SBOM and license notices; user acceptance testing.
+
+Exit condition: all release criteria pass.
 
 ## Later
-Mobile companions only if they preserve local-first/portability principles; hosted services only as optional, never required for core local work.
+Mobile companions only if they preserve local-first/portability principles; hosted services only as optional, never required for core local work. Items explicitly excluded from initial implementation are listed in Part XV of the V1.1 specification.
 
-Exit criteria for each phase are defined in issues/milestones before work begins. Dates are intentionally not promised in Phase 0.
+Dates are intentionally not promised in Phase 0.

@@ -2,6 +2,8 @@
 
 Status: **proposal for Phase 0 review — no implementation lock-in.**
 
+This is a boundary summary. The detailed architecture baseline is Part VIII–IX of the [V1.1 Master Specification](../product/PRD_V1.1.md) (design baseline — pending review); this document must not diverge from it.
+
 ## Principles
 Reuse before rebuild; integrate before fork; compose before duplicating; mature maintained upstreams; product logic separate from third-party implementations; replaceable runtime/integration boundaries; minimal infrastructure and cost; security, portability, maintainability.
 

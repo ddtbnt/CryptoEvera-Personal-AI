@@ -8,7 +8,7 @@
 
 A privacy-conscious, local-first personal AI workspace integrating proven open-source tools, Markdown project management and optional local AI.
 
-> **Status: Phase 0 — project foundation.** This repository currently contains the charter, product and architecture proposals, governance, research registry and catalog schemas. It does **not** yet contain a desktop application, bundled third-party binaries or verified model recommendations.
+> **Status: Phase 0 — foundation & design.** This repository currently contains the charter, the [V1.1 master product, architecture & user experience specification](docs/product/PRD_V1.1.md) (CEPA-V1-SPEC-001, design baseline — pending review), architecture proposals, governance, research registry and catalog schemas. It does **not** yet contain a desktop application, bundled third-party binaries or verified model recommendations.
 
 ## Why this project exists
 
@@ -29,6 +29,8 @@ See [Software Design Philosophy](docs/design-principles/SOFTWARE_DESIGN_PHILOSOP
 ## Start here
 
 - [Project Charter](docs/vision/PROJECT_CHARTER.md)
+- [V1.1 Master Specification (PRD)](docs/product/PRD_V1.1.md) — product, architecture, UX, acceptance criteria and phase boundaries; design baseline pending review
+- [Documentation Index](docs/README.md)
 - [Product Vision](docs/vision/PRODUCT_VISION.md)
 - [Design Principles](docs/design-principles/DESIGN_PRINCIPLES.md)
 - [System Architecture Proposal](docs/architecture/SYSTEM_ARCHITECTURE_PROPOSAL.md)
