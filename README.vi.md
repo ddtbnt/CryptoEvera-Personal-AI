@@ -8,7 +8,7 @@
 
 Không gian làm việc AI cá nhân ưu tiên quyền riêng tư và chạy cục bộ, tích hợp các công cụ mã nguồn mở đã được chứng minh, quản lý dự án bằng Markdown và AI cục bộ tùy chọn.
 
-> **Trạng thái: Giai đoạn 0 — nền tảng & thiết kế.** Repo hiện chứa hiến chương, [đặc tả tổng thể sản phẩm, kiến trúc & trải nghiệm người dùng V1.1](docs/product/PRD_V1.1.md) (CEPA-V1-SPEC-001, bản nền thiết kế — đang chờ duyệt, tiếng Anh), đề xuất kiến trúc, bản thiết kế Phase 0.2 ([CEPA-MASTER-ARCH-001](docs/research/CEPA-MASTER-ARCH-001.md), đang chờ duyệt), quản trị, sổ đăng ký nghiên cứu và lược đồ danh mục. Repo **chưa** chứa ứng dụng desktop, binary bên thứ ba đóng gói sẵn hay khuyến nghị mô hình đã kiểm chứng.
+> **Trạng thái: Giai đoạn 0 — nền tảng & thiết kế.** Repo hiện chứa hiến chương, [đặc tả tổng thể sản phẩm, kiến trúc & trải nghiệm người dùng V1.1](docs/product/PRD_V1.1.md) (CEPA-V1-SPEC-001, bản nền thiết kế — đang chờ duyệt, tiếng Anh), đề xuất kiến trúc, bản thiết kế Phase 0.2 ([CEPA-MASTER-ARCH-001](docs/research/CEPA-MASTER-ARCH-001.md)) và nghiên cứu kiến trúc đa nền tảng ([CEPA-P02-MASTER-002](docs/research/CEPA-P02-MASTER-002.md), đề xuất cross-platform-first đang chờ duyệt; PRD vẫn Windows-first tới khi được chấp thuận), quản trị, sổ đăng ký nghiên cứu và lược đồ danh mục. Repo **chưa** chứa ứng dụng desktop, binary bên thứ ba đóng gói sẵn hay khuyến nghị mô hình đã kiểm chứng.
 
 ## Vì sao dự án tồn tại
 

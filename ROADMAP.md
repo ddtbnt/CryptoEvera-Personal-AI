@@ -8,6 +8,9 @@ Charter, vision, design philosophy, V1.1 master specification, architecture prop
 ### Phase 0.2 — UX & Technical Design Blueprint (pending review)
 Repository baseline audit, OSS architecture deep review (Jade/Filee/Docling/MinerU/MarkItDown/llama.cpp/Jan/Tauri, evidence dated 2026-12-30, no candidate Approved), architecture synthesis, UX blueprint, requirement traceability and risk register per [CEPA-MASTER-ARCH-001](docs/research/CEPA-MASTER-ARCH-001.md). Signoff pending owner review; ADRs remain Proposed until Phase 1 evidence.
 
+### Phase 0.2 (continued) — Cross-Platform Architecture Research (CEPA-P02-MASTER-002, pending signoff)
+Evidence register, candidate classification, layered file recognition, six-layer Adaptive Environment Intelligence, resource profiles/formula, privacy field classification, hard disqualifiers, 13-domain synthesis with Mermaid diagrams, scenario/failure/performance validation designs, ADR-001–022 (Proposed), expert/red-team review package, UX blueprint gated behind architecture approval, final report with honest quality gates. **Cross-platform-first is a proposed change against the Windows-first PRD; not accepted until owner signoff.**
+
 Exit condition: the design baseline is reviewed and accepted.
 
 ## Phase 1 — Technical Prototype Evaluation

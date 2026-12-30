@@ -9,3 +9,6 @@
 | Project metadata, settings, catalogs, audit | SQLite/local config | Exportable manifests |
 | Search index, extracted text, embeddings, caches | — | Rebuildable; deletion never harms originals |
 External edits detected by revision/hash; conflict-safe saves; no silent overwrite; classification Public/Internal/Sensitive/Secret guides sharing but is not guaranteed correct. Indexes/caches must rebuild from canonical files.
+
+## CEPA-P02-MASTER-002 update (Proposed)
+Cross-platform filesystem semantics (case, locking, symlinks/junctions, path length) are adapter concerns; canonical data remains portable files/Markdown so unsupported platforms never trap user data. Structured document + provenance per [document intelligence architecture](DOCUMENT_INTELLIGENCE_ARCHITECTURE.md).

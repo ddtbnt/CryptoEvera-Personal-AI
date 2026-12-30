@@ -10,3 +10,6 @@
 4. **Control Plane** — policy enforcement, task lifecycle, audit, diagnostics, resource budgets, cancellation, error normalization.
 5. **Adapters** — filesystem, SQLite/search, parsers/OCR, conversion engines, hardware, runtime, downloads, network, OS integration.
 Modular monolith first; explicit interfaces; no circular dependencies; UI calls authorized operations only; policy enforced in application layer even if UI confirmation is bypassed.
+
+## CEPA-P02-MASTER-002 update (Proposed)
+Cross-platform-first design (pending signoff vs Windows-first PRD): 13 domains, six-layer Environment Intelligence, adaptive installation, resource governance, layered recognition. Detail: [baseline](ARCHITECTURE_BASELINE.md) · [final report](PHASE_02_FINAL_REPORT.md) · [source](../research/CEPA-P02-MASTER-002.md).

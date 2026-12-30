@@ -15,3 +15,6 @@
 | Hardware/Model | Inventory, compatibility, manifests | Assess/recommend/configure proposal | Unknown ≠ pass; no silent download |
 | Privacy/Permissions | Policy, consent, audit | Authorize/revoke | Deny by default for sensitive ops |
 Dependencies flow Experience → Interaction → Domain → Control Plane → Adapters. No domain calls a vendor implementation directly.
+
+## CEPA-P02-MASTER-002 domains (Proposed)
+Desktop Shell, Interaction Intelligence, Workspace, Document Intelligence, Capability Catalog, Capability Planning, Job Management, Context Intelligence, Context Package, AI/Model Runtime, Adaptive Environment Intelligence, Installation/Capability Management, Resource Governance, Security Control Plane, Infrastructure/OS Adapters. Catalog/planning and context/package contracts stay explicit even if merged in implementation. See [baseline](ARCHITECTURE_BASELINE.md).

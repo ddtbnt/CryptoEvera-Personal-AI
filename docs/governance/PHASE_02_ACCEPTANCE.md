@@ -10,3 +10,10 @@
 - [ ] UX blueprint: journeys, screens, states, permission confirmations derived from capability model.
 - [ ] Traceability complete; risks/open decisions documented; ADRs prepared as Proposed, none Accepted without evidence.
 - [ ] No desktop implementation, dependency, binary or website change.
+
+## CEPA-P02-MASTER-002 criteria
+- [ ] Owner signoff on cross-platform-first + support tiers (or explicit rejection retaining Windows-first).
+- [ ] Independent expert review disposition recorded.
+- [ ] ADR-001–022 reviewed; none Accepted without evidence.
+- [ ] Validation scenarios executed in Phase 1+ (designed, not yet run).
+- [x] Evidence register, candidate classification, hard disqualifiers, final report with honest quality gates.

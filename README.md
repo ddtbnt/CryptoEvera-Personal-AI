@@ -8,7 +8,7 @@
 
 A privacy-conscious, local-first personal AI workspace integrating proven open-source tools, Markdown project management and optional local AI.
 
-> **Status: Phase 0 — foundation & design.** This repository currently contains the charter, the [V1.1 master product, architecture & user experience specification](docs/product/PRD_V1.1.md) (CEPA-V1-SPEC-001, design baseline — pending review), architecture proposals, Phase 0.2 research/architecture/UX blueprint ([CEPA-MASTER-ARCH-001](docs/research/CEPA-MASTER-ARCH-001.md), pending review), governance, research registry and catalog schemas. It does **not** yet contain a desktop application, bundled third-party binaries or verified model recommendations.
+> **Status: Phase 0 — foundation & design.** This repository currently contains the charter, the [V1.1 master product, architecture & user experience specification](docs/product/PRD_V1.1.md) (CEPA-V1-SPEC-001, design baseline — pending review), architecture proposals, Phase 0.2 research/architecture/UX blueprint ([CEPA-MASTER-ARCH-001](docs/research/CEPA-MASTER-ARCH-001.md)) and cross-platform architecture research ([CEPA-P02-MASTER-002](docs/research/CEPA-P02-MASTER-002.md), proposed cross-platform-first change pending signoff; PRD remains Windows-first until accepted), governance, research registry and catalog schemas. It does **not** yet contain a desktop application, bundled third-party binaries or verified model recommendations.
 
 ## Why this project exists
 
@@ -34,6 +34,7 @@ See [Software Design Philosophy](docs/design-principles/SOFTWARE_DESIGN_PHILOSOP
 - [Product Vision](docs/vision/PRODUCT_VISION.md)
 - [Design Principles](docs/design-principles/DESIGN_PRINCIPLES.md)
 - [System Architecture Proposal](docs/architecture/SYSTEM_ARCHITECTURE_PROPOSAL.md)
+- [Phase 0.2 Cross-Platform Final Report](docs/architecture/PHASE_02_FINAL_REPORT.md) · [ADR-001–022 (Proposed)](docs/architecture/adr/README.md) · [Evidence Register](docs/architecture/research/OSS_RESEARCH_INDEX.md)
 - [Phase 0.2 Architecture Overview](docs/architecture/ARCHITECTURE_OVERVIEW.md) · [OSS Deep Review](docs/research/OSS_ARCHITECTURE_DEEP_REVIEW.md) · [Requirement Traceability](docs/governance/REQUIREMENT_TRACEABILITY.md)
 - [Roadmap](ROADMAP.md)
 - [Phase 0 Recommendation](docs/community/PHASE_0_RECOMMENDATION.md)
