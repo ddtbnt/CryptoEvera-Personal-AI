@@ -18,7 +18,7 @@ func main() {
 		ws = os.Args[1]
 	}
 	cmd := exec.Command(filepath.Join(base, "python", "pythonw.exe"),
-		filepath.Join(base, "app", "app.py"), "serve", ws, "8765")
+		filepath.Join(base, "app", "server.py"), "serve", ws, "8765")
 	cmd.Dir = filepath.Join(base, "app")
 	if err := cmd.Start(); err != nil {
 		fmt.Println("Không khởi động được:", err)
