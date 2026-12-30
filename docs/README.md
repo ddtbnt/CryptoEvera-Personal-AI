@@ -60,6 +60,10 @@
 - Validation/review/UX: [Scenarios](architecture/validation/ARCHITECTURE_SCENARIO_ANALYSIS.md) · [Failure modes](architecture/validation/FAILURE_MODE_ANALYSIS.md) · [Resource budget](architecture/validation/RESOURCE_BUDGET.md) · [Critical review](architecture/review/ARCHITECTURE_CRITICAL_REVIEW.md) · [Red team](architecture/review/RED_TEAM_FINDINGS.md) · [UX blueprint (gated)](architecture/UX_TECHNICAL_BLUEPRINT.md)
 - Decisions: [ADR-001–022, all Proposed](architecture/adr/README.md)
 
+## Phase 0.3 — Independent Architecture Review (package prepared, awaiting owner/expert decision)
+
+- [Phase 0.3 review package](architecture/review/phase-03/README.md) — executive brief, critical findings F-01…F-14, cross-platform/security/performance reviews, simplification (15 domains → 7 modules), ADR closure recommendations (1 Accept-in-principle / 15 Revise / 6 Defer), signable decision sheet, expert questions, Phase 1 gates, verbatim expert prompt. Nothing approved; owner/expert decides.
+
 ## Status
 
 Phase 0 — Foundation & Design. No desktop application, bundled third-party binaries or verified model recommendations exist yet. Phase 1 begins only after the V1.1 design baseline is reviewed and accepted.

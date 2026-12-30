@@ -13,6 +13,9 @@ Evidence register, candidate classification, layered file recognition, six-layer
 
 Exit condition: the design baseline is reviewed and accepted.
 
+### Phase 0.3 — Independent Architecture Review, Decision Closure & Approval (package prepared)
+AI-assisted principal/cross-platform/security/performance/simplification critique of Phase 0.2 at `0319d813`, packaged for owner/expert decision in [docs/architecture/review/phase-03/](docs/architecture/review/phase-03/README.md): 2 Critical / 7 High / 5 Medium findings, ADR closure 1 Accept-in-principle / 15 Revise / 6 Defer, signable decision sheet, Phase 1 measurement gates. **Not approval** — Phase 1 opens only after the decision sheet is signed.
+
 ## Phase 1 — Technical Prototype Evaluation
 Desktop framework evaluation (Tauri/Electron, ADR-001); Windows hardware detection; workspace and Markdown editor prototype; context recognition; model compatibility evaluation; file-processing proof of concept; privacy boundary validation. Prototype work packages P0–P7 and acceptance criteria HM/PI/ACB/FT/WS/SEC are defined in the V1.1 specification.
 
