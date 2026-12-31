@@ -36,6 +36,10 @@ main{background:var(--bg)}
 pre{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;max-height:46vh;overflow:auto}
 .progress{height:7px;background:var(--bg);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent)}
 label{display:block;margin:12px 0 5px;color:var(--muted)}
+#wizard{position:fixed;inset:0;background:rgba(5,10,18,.72);display:none;align-items:center;justify-content:center;z-index:20}
+#wizard .box{background:var(--surface);border:1px solid var(--border);border-radius:18px;max-width:760px;width:92vw;max-height:94vh;overflow:auto;padding:22px}
+.profileGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.profileGrid button{text-align:left;padding:10px}.profileGrid button.active{border-color:var(--accent);background:var(--surface2)}
+.badge{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 9px;font-size:12px;margin:2px 4px 2px 0}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--accent);padding:10px 16px;border-radius:10px;display:none;z-index:9}
 .empty{color:var(--muted);padding:18px;text-align:center}
 </style>
@@ -61,7 +65,7 @@ label{display:block;margin:12px 0 5px;color:var(--muted)}
       <div id="files"></div>
     </div>
     <div class="row"><button id="themeBtn" class="grow">Giao diện sáng/tối</button></div>
-    <div class="muted" style="font-size:12px">Bản thử nghiệm Phase 2 — dữ liệu ở trên máy của bạn, không tự tải lên.</div>
+    <div class="muted" style="font-size:12px">Bản thử nghiệm Desktop Intelligence 0.4.0 — dữ liệu ở trên máy của bạn, không tự tải lên.</div>
   </aside>
 
   <main>
@@ -83,13 +87,13 @@ label{display:block;margin:12px 0 5px;color:var(--muted)}
   <section id="inspector">
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="preview" aria-selected="true">Xem trước</button>
-      <button role="tab" data-tab="hardware" aria-selected="false">Máy tính</button>
+      <button role="tab" data-tab="models" aria-selected="false">Mô hình AI</button><button role="tab" data-tab="project" aria-selected="false">Dự án</button><button role="tab" data-tab="hardware" aria-selected="false">Máy tính</button>
       <button role="tab" data-tab="jobs" aria-selected="false">Công việc</button>
       <button role="tab" data-tab="context" aria-selected="false">Context</button>
       <button role="tab" data-tab="settings" aria-selected="false">Cài đặt</button>
     </div>
     <div class="panel" id="panel-preview"><div class="empty">Chọn một file ở cột trái để xem nội dung và thao tác khả dụng.</div></div>
-    <div class="panel" id="panel-hardware" hidden></div>
+    <div class="panel" id="panel-models" hidden></div><div class="panel" id="panel-project" hidden></div><div class="panel" id="panel-hardware" hidden></div>
     <div class="panel" id="panel-jobs" hidden></div>
     <div class="panel" id="panel-context" hidden>
       <p class="muted">Tick chọn file ở cột trái, xem bản xem trước đã che thông tin nhạy cảm, rồi mới xuất. Không có gì được gửi đi tự động.</p>
@@ -113,6 +117,12 @@ label{display:block;margin:12px 0 5px;color:var(--muted)}
     </div>
   </section>
 </div>
+<div id="wizard" role="dialog" aria-modal="true" aria-labelledby="wizardTitle"><div class="box">
+<h1 id="wizardTitle" style="font-size:22px;margin:0 0 6px">Chào bạn hiền — thiết lập môi trường làm việc</h1>
+<p class="muted">CryptoEvera Personal AI kiểm tra máy ngay trên thiết bị, hiểu công việc của bạn, rồi đề xuất mô hình phù hợp. Không tải gì lên, không tự tải mô hình. Bạn có thể bỏ qua và dùng workspace không AI.</p>
+<div id="wizardBody"><div class="empty">Đang kiểm tra máy của bạn…</div></div>
+<div class="row" style="margin-top:16px"><button id="wizardSkip" class="grow">Bỏ qua — dùng không AI</button><button id="wizardDone" class="primary grow">Vào workspace</button></div>
+</div></div>
 <div id="toast" role="status"></div>
 <script src="renderer.js"></script>
 </body>

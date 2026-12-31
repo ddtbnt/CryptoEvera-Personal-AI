@@ -1,16 +1,16 @@
 'use strict';
 const {app,BrowserWindow,ipcMain,dialog,shell} = require('electron');
 const fs=require('fs'); const path=require('path'); const os=require('os'); const crypto=require('crypto');
-const core=require('./core');
+const core=require('./core'); const intel=require('./intelligence');
 
 let win=null;
-let state={workspacePath:'',conversations:[],activeConversationId:'',settings:{theme:'dark',profile:'balanced',aiEndpoint:'',aiModel:''}};
+let state={workspacePath:'',conversations:[],activeConversationId:'',settings:{theme:'dark',profile:'balanced',aiEndpoint:'',aiModel:'',workProfile:'document',selectedModelId:'',wizardDone:false},modelConfig:{}};
 let files=[]; let jobs=[]; let jobSeq=0;
 const stateFile=()=>path.join(app.getPath('userData'),'state.json');
 function loadState(){ try{state={...state,...JSON.parse(fs.readFileSync(stateFile(),'utf8'))};}catch{} }
 function saveState(){ fs.mkdirSync(path.dirname(stateFile()),{recursive:true}); fs.writeFileSync(stateFile(),JSON.stringify(state,null,2)); }
 function publicFiles(){ return files.map(({text,...f})=>({...f,hasText:Boolean(text),excerpt:(text||'').slice(0,240)})); }
-function snapshot(){ return {workspacePath:state.workspacePath,workspaceName:state.workspacePath?path.basename(state.workspacePath):'',files:publicFiles(),conversations:state.conversations,activeConversationId:state.activeConversationId,settings:state.settings,jobs:jobs.map(({_run,cancelled,...j})=>j)}; }
+function snapshot(){ return {workspacePath:state.workspacePath,workspaceName:state.workspacePath?path.basename(state.workspacePath):'',files:publicFiles(),conversations:state.conversations,activeConversationId:state.activeConversationId,settings:state.settings,modelConfig:state.modelConfig||{},jobs:jobs.map(({_run,cancelled,...j})=>j)}; }
 function emit(){ if(win&&!win.isDestroyed()) win.webContents.send('state:changed',snapshot()); }
 function addJob(type,label,run){
   const job={id:++jobSeq,type,label,status:'queued',progress:0,detail:'',createdAt:new Date().toISOString(),cancelled:false};
@@ -135,6 +135,35 @@ function registerIpc(){
     saveState(); emit(); return snapshot();
   });
   ipcMain.handle('hardware:get',hardware);
+  ipcMain.handle('intelligence:get',async()=>{
+    const hw=await hardware();
+    const rec=intel.recommend(state.settings.workProfile||'document',hw);
+    return {hardware:hw,profiles:intel.WORK_PROFILES,recommendation:rec,templates:intel.PROJECT_TEMPLATES,
+      readiness:intel.assessReadiness(files),stateLabels:intel.STATE_LABEL,
+      selectedModelId:state.settings.selectedModelId||'',modelConfig:state.modelConfig||{}};
+  });
+  ipcMain.handle('intelligence:selectModel',(_e,modelId)=>{
+    const model=intel.MODEL_CATALOG.find(x=>x.id===modelId);
+    if(!model) throw new Error('Mô hình không có trong catalog');
+    // Switching preserves canonical workspace/conversations; only model-specific config changes.
+    state.settings.selectedModelId=modelId;
+    state.modelConfig={...(state.modelConfig||{}),[modelId]:{contextTokens:8192,selectedAt:new Date().toISOString()}};
+    saveState(); emit(); return snapshot();
+  });
+  ipcMain.handle('project:applyTemplate',(_e,templateId)=>{
+    if(!state.workspacePath) throw new Error('Hãy mở workspace trước');
+    const tpl=intel.PROJECT_TEMPLATES[templateId]; if(!tpl) throw new Error('Mẫu dự án không tồn tại');
+    const created=[];
+    for(const name of tpl.files){
+      const dest=path.join(state.workspacePath,name);
+      if(fs.existsSync(dest)) continue; // never overwrite canonical documents
+      const title=name.replace(/\.md$/,'').replace(/^\d+-/,'').replace(/-/g,' ');
+      fs.writeFileSync(dest,`# ${title}\n\n> Mẫu “${tpl.name}” do CryptoEvera Personal AI tạo. Hãy điền nội dung thật của dự án; AI không tự bịa thay bạn.\n\n## Nội dung\n\n- \n`);
+      created.push(name);
+    }
+    addJob('template',`Áp mẫu dự án ${tpl.name}`,async(job)=>{await scanCurrent(job);return created.length?`Đã tạo ${created.length} file còn thiếu, không ghi đè file cũ`:'Mọi file mẫu đã tồn tại, không ghi đè';});
+    return {created,snapshot:snapshot()};
+  });
   ipcMain.handle('ai:status',aiStatus);
   ipcMain.handle('settings:update',(_e,patch)=>{ state.settings={...state.settings,...patch}; saveState(); emit(); return snapshot(); });
   ipcMain.handle('jobs:cancel',(_e,id)=>{ const j=jobs.find(x=>x.id===id); if(j&&(j.status==='running'||j.status==='queued')){j.cancelled=true;j.status='cancelled';j.detail='Người dùng đã hủy';emit();} return snapshot(); });

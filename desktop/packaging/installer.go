@@ -18,7 +18,7 @@ import (
 var payload []byte
 
 func main() {
-	fmt.Println("CryptoEvera Personal AI 0.3.0 — ban thu nghiem Phase 2")
+	fmt.Println("CryptoEvera Personal AI 0.4.0 — Desktop Intelligence trial")
 	local := os.Getenv("LOCALAPPDATA")
 	if local == "" {
 		home, _ := os.UserHomeDir()

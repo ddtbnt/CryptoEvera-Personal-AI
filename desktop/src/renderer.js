@@ -61,8 +61,10 @@ async function showPreview(id){
 }
 function switchTab(name){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===name)));
-  for(const t of ['preview','hardware','jobs','context','settings']) $('#panel-'+t).hidden=t!==name;
+  for(const t of ['preview','models','project','hardware','jobs','context','settings']) $('#panel-'+t).hidden=t!==name;
   if(name==='hardware') showHardware();
+  if(name==='models') showModels();
+  if(name==='project') showProject();
   if(name==='jobs') renderJobs();
 }
 async function send(text){
@@ -110,4 +112,71 @@ $('#saveSettings').onclick=async()=>{
   render(); await refreshAi(); toast('Đã lưu cài đặt');
 };
 window.cepa.onState(s=>{state=s;render();});
-(async()=>{state=await window.cepa.getState();render();refreshAi();})();
+(async()=>{state=await window.cepa.getState();render();refreshAi();maybeWizard();})();
+
+let intelData=null;
+async function loadIntel(){ intelData=await guard(()=>window.cepa.intelligence()); return intelData; }
+function modelCard(e,selectedId){
+  const m=e.model, label=intelData.stateLabels[e.state]||e.state;
+  const cls=e.state==='estimated-compatible'?'ok':e.state.startsWith('incompatible')||e.state==='blocked-license'?'bad':'warn';
+  return `<div class="card"><b>${esc(m.name)} ${selectedId===m.id?'· đang chọn':''}</b>
+  <span class="badge ${cls}">${esc(label)}</span><span class="badge">${esc(m.license)}${m.gated?' · gated':''}</span><span class="badge">Catalog: ${esc(m.status)}</span>
+  <div class="muted" style="margin:6px 0">${esc(m.limits)}</div>
+  <div>Tải về ~${m.sizeGB} GB · bộ nhớ ước tính ${e.memory.totalGB} GB ở context ${e.memory.contextTokens} · ổ đĩa an toàn cần ${e.diskNeedGB} GB</div>
+  ${e.reasons.map(x=>`<div class="ok">✓ ${esc(x)}</div>`).join('')}
+  ${e.warnings.map(x=>`<div class="warn">! ${esc(x)}</div>`).join('')}
+  <details style="margin-top:8px"><summary>Chi tiết kỹ thuật & nguồn</summary><div class="muted">
+  Nhà phát hành: ${esc(m.publisher)} · ${m.paramsB}B · ${esc(m.quant)} · context tối đa ${m.context}<br>
+  Nguồn gốc: ${esc(m.baseRepo)}${m.baseRevision?` @ ${esc(m.baseRevision.slice(0,12))}`:''}<br>GGUF: ${esc(m.ggufSource)}<br>
+  SHA-256: ${m.checksumSha256?esc(m.checksumSha256.slice(0,16))+'…':'chưa verify'}<br>Bằng chứng: ${esc(m.evidence)} · rà soát ${esc(m.reviewDate)}</div></details>
+  <div class="row" style="margin-top:10px"><button data-selectmodel="${m.id}" class="grow">${selectedId===m.id?'Đang là lựa chọn của bạn':'Chọn làm mô hình dự kiến'}</button></div>
+  <div class="muted" style="font-size:12px;margin-top:6px">${esc(e.downloadBlockReason)} Chọn mô hình không xóa workspace, hội thoại hay tài liệu.</div></div>`;
+}
+async function showModels(){
+  const el=$('#panel-models'); el.innerHTML='<div class="empty">Đang đánh giá mô hình theo công việc và máy của bạn…</div>';
+  if(!await loadIntel())return;
+  const rec=intelData.recommendation, hw=intelData.hardware;
+  el.innerHTML=`<h2>Trung tâm mô hình AI</h2>
+  <div class="card"><b>${esc(rec.guidance)}</b><span class="muted">Máy: RAM ${hw.ramTotalGB.toFixed(1)} GB (trống ${hw.ramFreeGB.toFixed(1)} GB) · ổ trống ${hw.diskFreeGB.toFixed(1)} GB · GPU: ${esc(hw.gpu)} (${esc(hw.gpuEvidence)})</span></div>
+  <label for="workProfile">Bạn chủ yếu làm việc gì?</label>
+  <select id="workProfile">${intelData.profiles.map(p=>`<option value="${p.id}" ${p.id===rec.profile.id?'selected':''}>${esc(p.name)} — ${esc(p.desc)}</option>`).join('')}</select>
+  <div style="height:12px"></div>
+  ${rec.evaluated.map(e=>modelCard(e,intelData.selectedModelId)).join('')}
+  <button id="modelsRefresh" class="primary">Kiểm tra lại máy & đề xuất</button>
+  <p class="muted">Chưa mô hình nào được phê duyệt (Approved) trong catalog thử nghiệm này nên ứng dụng chưa tự tải mô hình. Bạn vẫn dùng workspace, tìm kiếm và Context Package đầy đủ; hoặc cấu hình Ollama đã cài sẵn ở tab Cài đặt.</p>`;
+  $('#workProfile').onchange=async e=>{state=await window.cepa.updateSettings({workProfile:e.target.value});render();showModels();};
+  $('#modelsRefresh').onclick=showModels;
+}
+async function showProject(){
+  const el=$('#panel-project'); el.innerHTML='<div class="empty">Đang đánh giá mức sẵn sàng của dự án…</div>';
+  if(!await loadIntel())return;
+  const r=intelData.readiness;
+  el.innerHTML=`<h2>Sẵn sàng dự án</h2>
+  <div class="card"><b>${esc(r.label)} · ${r.done}/${r.total} mục</b><span class="muted">Đánh giá dựa trên tài liệu thật trong workspace, không phải điểm số chứng minh dự án đúng.</span></div>
+  ${r.checks.map(c=>`<div class="card"><b>${c.ok?'✓':'○'} ${esc(c.label)}</b>${c.ok?'':`<span class="muted">${esc(c.action)}</span>`}</div>`).join('')}
+  <h2 style="margin-top:18px">Mẫu tổ chức dự án</h2>
+  <p class="muted">Áp mẫu chỉ tạo file còn thiếu, không bao giờ ghi đè tài liệu của bạn. Dữ liệu dự án là Markdown thường, không phụ thuộc mô hình AI.</p>
+  ${Object.entries(intelData.templates).map(([id,t])=>`<div class="card"><b>${esc(t.name)}</b><span class="muted">${t.files.join(' · ')}</span><div style="margin-top:8px"><button data-template="${id}">Áp mẫu này</button></div></div>`).join('')}`;
+}
+async function maybeWizard(){
+  if(state?.settings?.wizardDone && !location.search.includes('wizard')) return;
+  const w=$('#wizard'); w.style.display='flex';
+  if(!await loadIntel()){$('#wizardBody').innerHTML='<div class="empty">Chưa kiểm tra được máy. Bạn vẫn vào workspace dùng bình thường.</div>';return;}
+  const hw=intelData.hardware, rec=intelData.recommendation;
+  $('#wizardBody').innerHTML=`
+   <div class="card"><b>Máy của bạn</b><span class="muted">${esc(hw.os)} · RAM ${hw.ramTotalGB.toFixed(1)} GB (trống ${hw.ramFreeGB.toFixed(1)} GB) · ổ trống ${hw.diskFreeGB.toFixed(1)} GB · GPU ${esc(hw.gpu)} — backend AI chưa kiểm chứng</span></div>
+   <b>Bạn chủ yếu muốn AI giúp việc gì?</b>
+   <div class="profileGrid">${intelData.profiles.map(p=>`<button data-wizprofile="${p.id}" class="${p.id===rec.profile.id?'active':''}"><b>${esc(p.name)}</b><br><span class="muted">${esc(p.desc)}</span></button>`).join('')}</div>
+   <div class="card"><b>Đề xuất theo máy + công việc</b><span>${esc(rec.guidance)}</span>
+   ${rec.recommended?`<div class="muted" style="margin-top:6px">${esc(rec.recommended.model.name)} · tải ~${rec.recommended.model.sizeGB} GB · ${esc(rec.recommended.model.license)} · ${esc(intelData.stateLabels[rec.recommended.state])}. Chưa tự tải: catalog cần owner phê duyệt + checksum + kiểm chứng runtime.</div>`:''}</div>`;
+}
+document.addEventListener('click',async e=>{
+  const wp=e.target.closest('[data-wizprofile]');
+  if(wp){state=await window.cepa.updateSettings({workProfile:wp.dataset.wizprofile});render();maybeWizard();return;}
+  const sm=e.target.closest('[data-selectmodel]');
+  if(sm){state=await window.cepa.selectModel(sm.dataset.selectmodel);render();toast('Đã ghi lựa chọn mô hình; workspace và hội thoại được giữ nguyên');showModels();return;}
+  const tp=e.target.closest('[data-template]');
+  if(tp){const r=await guard(()=>window.cepa.applyTemplate(tp.dataset.template));if(r){toast(r.created.length?`Đã tạo ${r.created.length} file mẫu còn thiếu`:'Mọi file mẫu đã có, không ghi đè');switchTab('jobs');}return;}
+});
+$('#wizardSkip').onclick=async()=>{state=await window.cepa.updateSettings({wizardDone:true});$('#wizard').style.display='none';render();toast('Đã bỏ qua thiết lập AI — workspace dùng đầy đủ không cần mô hình');};
+$('#wizardDone').onclick=async()=>{state=await window.cepa.updateSettings({wizardDone:true});$('#wizard').style.display='none';render();switchTab('models');};
